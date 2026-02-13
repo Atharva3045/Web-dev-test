@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Automated Quiz Contest</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="app">
+        <section id="start-screen" class="screen active" aria-labelledby="start-title">
+            <h1 id="start-title">Automated Quiz Contest</h1>
+            <p class="subtitle">Basic Web Dev Quiz (5 Questions)</p>
+            <p class="subtitle">You get 10 seconds for each question.</p>
+            <button id="start-btn" class="primary-btn">Start Quiz</button>
+        </section>
+
+        <section id="quiz-screen" class="screen" aria-labelledby="question-text">
+            <div class="top-panel">
+                <p id="time-text" class="timer-text" role="timer" aria-live="off">00:10</p>
+
+                <div class="status-panel">
+                    <p id="question-count" class="question-count">Question 1/5</p>
+                    <div class="progress-track" aria-hidden="true">
+                        <div id="progress-fill" class="progress-fill"></div>
+                    </div>
+                    <p id="live-score" class="live-score">Score: 0/0</p>
+                </div>
+            </div>
+
+
+
+
+
+            <article id="question-card" class="question-card">
+                <h2 id="question-text"></h2>
+                <form id="options-form" class="options-form"></form>
+                <p id="feedback" class="feedback" aria-live="polite"></p>
+                <button id="next-btn" class="primary-btn" disabled>Next</button>
+            </article>
+        </section>
+
+        <section id="results-screen" class="screen" aria-labelledby="result-title">
+            <h2 id="result-title">Quiz Complete</h2>
+            <p id="result-score" class="result-score"></p>
+
+            <div class="result-bars">
+                <div class="bar-line">
+                    <span>Correct</span>
+                    <div class="bar-track">
+                        <div id="correct-bar" class="bar-fill correct"></div>
+                    </div>
+                    <span id="correct-count">0</span>
+                </div>
+
+                <div class="bar-line">
+                    <span>Wrong</span>
+                    <div class="bar-track">
+                        <div id="wrong-bar" class="bar-fill wrong"></div>
+                    </div>
+                    <span id="wrong-count">0</span>
+                </div>
+            </div>
+
+            <div id="celebration" class="celebration hidden">
+                <p>High Score! Nice work.</p>
+                <div id="confetti-area" class="confetti-area" aria-hidden="true"></div>
+            </div>
+
+            <button id="restart-btn" class="primary-btn">Restart Quiz</button>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
